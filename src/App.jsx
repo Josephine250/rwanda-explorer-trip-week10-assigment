@@ -1,15 +1,19 @@
 import { useEffect } from "react";
 import { useSelector } from "react-redux";
 import Header from "./components/Header";
+import TripSummaryBar from "./components/TripSummaryBar";
 import BrowseDestinations from "./features/destinations/BrowseDestinations";
 import ItineraryBuilder from "./features/itinerary/ItineraryBuilder";
 import BudgetPanel from "./features/budget/BudgetPanel";
 import CheckoutFlow from "./features/booking/CheckoutFlow";
 import ToastRegion from "./features/notifications/ToastRegion";
+import SignInPage from "./pages/SignInPage";
 import { selectTheme } from "./features/preferences/preferencesSlice";
+import { useAppRoute } from "./hooks/useAppRoute";
 
 export default function App() {
   const theme = useSelector(selectTheme);
+  const { page, navigate } = useAppRoute();
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
@@ -24,21 +28,37 @@ export default function App() {
         Skip to main content
       </a>
 
-      <Header />
+      <Header currentPage={page} onNavigate={navigate} />
 
-      <main
-        id="main-content"
-        className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 py-6 sm:px-6 lg:grid-cols-12"
-      >
-        <div className="lg:col-span-7">
-          <BrowseDestinations />
-        </div>
+      <main id="main-content" className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+        {page === "signin" && (
+          <SignInPage
+            onSuccess={() => navigate("explore")}
+            onCancel={() => navigate("explore")}
+          />
+        )}
 
-        <aside className="space-y-6 lg:col-span-5" aria-label="Trip planning workspace">
-          <BudgetPanel />
-          <ItineraryBuilder />
-          <CheckoutFlow />
-        </aside>
+        {page === "explore" && (
+          <>
+            <TripSummaryBar onNavigate={navigate} />
+            <BrowseDestinations />
+          </>
+        )}
+
+        {page === "itinerary" && (
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <BudgetPanel />
+            </div>
+            <div className="lg:col-span-7">
+              <ItineraryBuilder />
+            </div>
+          </div>
+        )}
+
+        {page === "checkout" && (
+          <CheckoutFlow onOpenSignIn={() => navigate("signin")} />
+        )}
       </main>
 
       <ToastRegion />

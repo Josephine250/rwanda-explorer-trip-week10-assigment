@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   ClipboardCheck,
   Loader2,
+  LogIn,
   RefreshCw,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
@@ -35,9 +36,9 @@ const STEPS = [
   { id: "confirm", label: "3. Confirm" },
 ];
 
-const CheckoutFlow = memo(function CheckoutFlow() {
+const CheckoutFlow = memo(function CheckoutFlow({ onOpenSignIn }) {
   const dispatch = useDispatch();
-  const { user } = useAuth();
+  const { user, isAuthenticated } = useAuth();
 
   const step = useSelector(selectBookingStep);
   const status = useSelector(selectBookingStatus);
@@ -89,12 +90,12 @@ const CheckoutFlow = memo(function CheckoutFlow() {
   return (
     <section
       aria-labelledby="checkout-heading"
-      className="rounded-2xl border border-stone-200 bg-white/80 p-4 shadow-sm sm:p-5 dark:border-stone-800 dark:bg-stone-900/70"
+      className="mx-auto max-w-2xl rounded-2xl border border-stone-200 bg-white/90 p-5 shadow-sm sm:p-6 dark:border-stone-800 dark:bg-stone-900/80"
     >
       <div className="flex items-center justify-between gap-2">
         <h2
           id="checkout-heading"
-          className="flex items-center gap-2 text-lg font-bold text-stone-900 dark:text-stone-100"
+          className="flex items-center gap-2 text-xl font-bold text-stone-900 dark:text-stone-100"
         >
           <ClipboardCheck
             className="h-5 w-5 text-emerald-600"
@@ -107,8 +108,24 @@ const CheckoutFlow = memo(function CheckoutFlow() {
         </span>
       </div>
 
+      {!isAuthenticated && onOpenSignIn && (
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2.5 text-xs dark:border-stone-700 dark:bg-stone-800/70">
+          <span className="text-stone-700 dark:text-stone-300">
+            Have an explorer profile? Sign in to pre-fill your traveller info.
+          </span>
+          <button
+            type="button"
+            onClick={onOpenSignIn}
+            className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 font-semibold text-white hover:bg-emerald-700"
+          >
+            <LogIn className="h-3.5 w-3.5" aria-hidden="true" />
+            Sign in
+          </button>
+        </div>
+      )}
+
       {/* Stepper indicator */}
-      <nav aria-label="Checkout progress" className="mt-3">
+      <nav aria-label="Checkout progress" className="mt-4">
         <ol className="grid grid-cols-3 gap-1.5 text-center text-xs">
           {STEPS.map((item) => {
             const isActive = step === item.id;
@@ -131,12 +148,12 @@ const CheckoutFlow = memo(function CheckoutFlow() {
 
       {/* Step 1: Traveller Details */}
       {step === "traveller" && (
-        <form onSubmit={handleContinueToReview} className="mt-4 space-y-3">
+        <form onSubmit={handleContinueToReview} className="mt-5 space-y-3.5">
           {user && (!traveller.fullName || !traveller.email) && (
             <button
               type="button"
               onClick={handleUseAccountDetails}
-              className="w-full rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-1.5 text-xs font-medium text-emerald-800 transition hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-200"
+              className="w-full rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-800 transition hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-200"
             >
               Fill from signed-in account ({user.name})
             </button>
@@ -178,7 +195,7 @@ const CheckoutFlow = memo(function CheckoutFlow() {
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
               <label
                 htmlFor="traveller-phone"
@@ -240,14 +257,17 @@ const CheckoutFlow = memo(function CheckoutFlow() {
           </div>
 
           {validationError && (
-            <p role="alert" className="text-xs font-medium text-red-600 dark:text-red-400">
+            <p
+              role="alert"
+              className="text-xs font-medium text-red-600 dark:text-red-400"
+            >
               {validationError}
             </p>
           )}
 
           <button
             type="submit"
-            className="w-full rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700"
+            className="w-full rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700"
           >
             Continue to Review
           </button>
@@ -256,8 +276,8 @@ const CheckoutFlow = memo(function CheckoutFlow() {
 
       {/* Step 2: Review */}
       {step === "review" && (
-        <div className="mt-4 space-y-3">
-          <div className="rounded-xl bg-stone-50 p-3 text-xs dark:bg-stone-800/70">
+        <div className="mt-5 space-y-4">
+          <div className="rounded-xl bg-stone-50 p-3.5 text-xs dark:bg-stone-800/70">
             <p className="font-semibold text-stone-900 dark:text-stone-100">
               Traveller Summary
             </p>
@@ -272,15 +292,15 @@ const CheckoutFlow = memo(function CheckoutFlow() {
             )}
           </div>
 
-          <div className="rounded-xl bg-stone-50 p-3 text-xs dark:bg-stone-800/70">
+          <div className="rounded-xl bg-stone-50 p-3.5 text-xs dark:bg-stone-800/70">
             <p className="font-semibold text-stone-900 dark:text-stone-100">
               Itinerary Breakdown ({totalActivities}{" "}
               {totalActivities === 1 ? "activity" : "activities"})
             </p>
             {totalActivities === 0 ? (
               <p className="mt-1 text-amber-700 dark:text-amber-300">
-                Your itinerary is empty. Add at least one activity before
-                confirming your booking.
+                Your itinerary is empty. Add at least one activity from Explore
+                before confirming your booking.
               </p>
             ) : (
               <ul className="mt-2 space-y-1">
@@ -328,7 +348,7 @@ const CheckoutFlow = memo(function CheckoutFlow() {
 
       {/* Step 3: Confirm & Async Status (with aria-live) */}
       {step === "confirm" && (
-        <div className="mt-4" aria-live="polite" aria-atomic="true">
+        <div className="mt-5" aria-live="polite" aria-atomic="true">
           {status === "submitting" && (
             <div className="flex items-center gap-3 rounded-xl border border-stone-200 bg-stone-50 p-4 text-sm text-stone-700 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200">
               <Loader2
