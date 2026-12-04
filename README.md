@@ -2,7 +2,7 @@
 
 A multi-day trip-planning web application built with **React 19**, **Vite**, **Tailwind CSS v4**, **Redux Toolkit + React Redux**, **React Context**, and **TanStack Query**. Users browse curated Rwanda destinations and activities, assemble and reorder a multi-day itinerary with undo/redo support, manage an RWF/USD budget with over-budget warnings, and complete a simulated booking checkout flow.
 
-- **Author:** `[Your Full Name]`
+- **Author:** `Josephine Niyompano`
 - **Course:** Advanced Frontend Web Development — Week 10 Global State Management Project
 - **Live Demo:** `[Add Live Deployment URL]`
 - **Video Walkthrough:** `[Add Unlisted YouTube or Google Drive Link]`
