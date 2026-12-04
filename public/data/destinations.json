@@ -8,6 +8,7 @@
     "durationHours": 3,
     "costRwf": 35000,
     "rating": 4.9,
+    "image": "/images/kigali.jpg",
     "summary": "Guided educational visit to the Kigali Genocide Memorial followed by a quiet walk through historic Nyamirambo.",
     "highlights": ["Audio guide included", "Nyamirambo cultural stop", "Local artisan coffee"]
   },
@@ -20,6 +21,7 @@
     "durationHours": 4,
     "costRwf": 25000,
     "rating": 4.7,
+    "image": "/images/kigali.jpg",
     "summary": "Explore contemporary Rwandan visual arts in Kacyiru and sample fresh tropical fruit and local dishes at Kimironko Market.",
     "highlights": ["Artist studio tour", "Street food tasting", "Kitenge fabric market"]
   },
@@ -32,6 +34,7 @@
     "durationHours": 6,
     "costRwf": 195000,
     "rating": 5.0,
+    "image": "/images/musanze.jpg",
     "summary": "Early-morning guided trek into the bamboo slopes of Volcanoes National Park to observe an habituated gorilla family.",
     "highlights": ["Expert park ranger", "Small group permit", "Virunga mountain views"]
   },
@@ -44,6 +47,7 @@
     "durationHours": 2.5,
     "costRwf": 65000,
     "rating": 4.6,
+    "image": "/images/musanze.jpg",
     "summary": "Walk 2 km through ancient lava tubes formed by the Virunga volcanoes with helmets, headlamps, and geological commentary.",
     "highlights": ["Safety gear provided", "Lava tube formations", "Bat colony observation"]
   },
@@ -56,6 +60,7 @@
     "durationHours": 3.5,
     "costRwf": 45000,
     "rating": 4.8,
+    "image": "/images/twin-lakes.jpg",
     "summary": "Peaceful wooden boat cruise across volcanic crater lakes framed by terraced hills and Mount Muhabura.",
     "highlights": ["Sunset boat charter", "Terraced hill viewpoints", "Birdwatching"]
   },
@@ -68,6 +73,7 @@
     "durationHours": 4,
     "costRwf": 55000,
     "rating": 4.8,
+    "image": "/images/rubavu.jpg",
     "summary": "Paddle along the scenic shoreline of Lake Kivu from Gisenyi to a smallholder coffee washing station and sandy bay.",
     "highlights": ["Tandem or solo kayaks", "Freshly roasted coffee", "Beachfront lunch stop"]
   },
@@ -80,6 +86,7 @@
     "durationHours": 5,
     "costRwf": 80000,
     "rating": 4.7,
+    "image": "/images/rubavu.jpg",
     "summary": "Half-day guided mountain bike ride along red-earth lakeside ridges overlooking the shimmering waters of Lake Kivu.",
     "highlights": ["Mountain bike & helmet", "Support vehicle", "Village tea stop"]
   },
@@ -92,6 +99,7 @@
     "durationHours": 3,
     "costRwf": 90000,
     "rating": 4.9,
+    "image": "/images/nyungwe.jpg",
     "summary": "Cross a 160-meter suspension bridge suspended 70 meters above ancient montane rainforest along the Igishigishigi trail.",
     "highlights": ["70m high suspension bridge", "Igishigishigi trail", "Endemic orchids & birds"]
   },
@@ -104,6 +112,7 @@
     "durationHours": 5,
     "costRwf": 120000,
     "rating": 4.8,
+    "image": "/images/nyungwe.jpg",
     "summary": "Dawn expedition into Cyamudongo or Uwinka forest sectors to track wild chimpanzees and colobus monkeys.",
     "highlights": ["Dawn forest entry", "Primate trackers", "L'Hoest's monkey sightings"]
   },
@@ -116,6 +125,7 @@
     "durationHours": 8,
     "costRwf": 145000,
     "rating": 4.9,
+    "image": "/images/akagera.jpg",
     "summary": "4x4 savanna safari across Akagera's plains and wetlands in search of lions, rhinos, elephants, giraffes, and leopards.",
     "highlights": ["4x4 pop-top vehicle", "Park entry included", "Picnic lunch overlooking lakes"]
   },
@@ -128,6 +138,7 @@
     "durationHours": 2.5,
     "costRwf": 60000,
     "rating": 4.8,
+    "image": "/images/akagera.jpg",
     "summary": "Glide past hippo pods, Nile crocodiles, and African fish eagles along the papyrus banks of Lake Ihema.",
     "highlights": ["Hippo & crocodile viewing", "Shoebill habitat", "Golden-hour photography"]
   },
@@ -140,6 +151,7 @@
     "durationHours": 4.5,
     "costRwf": 40000,
     "rating": 4.7,
+    "image": "/images/huye.jpg",
     "summary": "Discover Rwanda's royal architecture with Inyambo long-horned cattle in Nyanza and East Africa's premier ethnographic collection in Huye.",
     "highlights": ["Royal thatched palace", "Inyambo cattle herders", "Ethnographic galleries"]
   },
@@ -152,6 +164,7 @@
     "durationHours": 3,
     "costRwf": 30000,
     "rating": 4.8,
+    "image": "/images/huye.jpg",
     "summary": "Crop-to-cup experience with Huye highland growers featuring honey-processed bourbon coffee and Gisakura tea pairings.",
     "highlights": ["Bean roasting demo", "Guided cupping flight", "Take-home 250g bag"]
   },
@@ -164,6 +177,7 @@
     "durationHours": 4,
     "costRwf": 70000,
     "rating": 4.6,
+    "image": "/images/gishwati.jpg",
     "summary": "Walk Rwanda's newest biosphere reserve to spot Albertine Rift endemic birds and reach the Kazeneza waterfall.",
     "highlights": ["Biosphere reserve guide", "Kazeneza waterfall", "Golden monkey habitat"]
   }
