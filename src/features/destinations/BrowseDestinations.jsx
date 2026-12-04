@@ -9,15 +9,23 @@ import {
 } from "../itinerary/itinerarySlice";
 import { selectCurrency } from "../preferences/preferencesSlice";
 import DestinationCard from "./DestinationCard";
+import DestinationDetailModal from "./DestinationDetailModal";
 
 const BrowseDestinations = memo(function BrowseDestinations() {
   // Local state: typing in the search box re-renders ONLY this section
   const [searchTerm, setSearchTerm] = useState("");
+  const [selectedDestination, setSelectedDestination] = useState(null);
+
   // URL state: region and type filters live in ?region=...&type=...
   const { region, type, setRegion, setType, clearUrlFilters } = useUrlFilters();
 
-  const { data: destinations = [], isLoading, isError, error, refetch } =
-    useDestinationsQuery();
+  const {
+    data: destinations = [],
+    isLoading,
+    isError,
+    error,
+    refetch,
+  } = useDestinationsQuery();
 
   const dispatch = useDispatch();
   const days = useSelector(selectItineraryDays);
@@ -49,8 +57,8 @@ const BrowseDestinations = memo(function BrowseDestinations() {
   }, [destinations, region, type, searchTerm]);
 
   const handleAddActivity = useCallback(
-    (destination, dayId) => {
-      dispatch(activityAdded({ destination, dayId }));
+    (destination, dayId, note = "") => {
+      dispatch(activityAdded({ destination, dayId, note }));
     },
     [dispatch]
   );
@@ -75,7 +83,8 @@ const BrowseDestinations = memo(function BrowseDestinations() {
             Explore Rwanda Destinations
           </h2>
           <p className="mt-0.5 text-sm text-stone-600 dark:text-stone-400">
-            Search locally or filter by region and activity type (synced to URL).
+            Click any destination card to reveal full details and add it to your
+            trip.
           </p>
         </div>
 
@@ -105,7 +114,7 @@ const BrowseDestinations = memo(function BrowseDestinations() {
               type="search"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Search Kigali, gorillas, Lake Kivu..."
+              placeholder="Search Kigali, Musanze, Lake Kivu..."
               className="w-full rounded-lg border border-stone-300 bg-white py-2 pr-9 pl-9 text-sm text-stone-900 placeholder:text-stone-400 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100"
             />
             {searchTerm && (
@@ -169,13 +178,13 @@ const BrowseDestinations = memo(function BrowseDestinations() {
         <div
           role="status"
           aria-live="polite"
-          className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2"
+          className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
         >
           <span className="sr-only">Loading Rwanda destinations...</span>
-          {[1, 2, 3, 4].map((skeleton) => (
+          {[1, 2, 3, 4, 5, 6].map((skeleton) => (
             <div
               key={skeleton}
-              className="h-56 animate-pulse rounded-xl border border-stone-200 bg-stone-100 p-4 dark:border-stone-800 dark:bg-stone-800/60"
+              className="h-72 animate-pulse rounded-2xl border border-stone-200 bg-stone-100 dark:border-stone-800 dark:bg-stone-800/60"
             />
           ))}
         </div>
@@ -192,7 +201,9 @@ const BrowseDestinations = memo(function BrowseDestinations() {
             <div>
               <p className="font-semibold">Unable to load destinations</p>
               <p className="mt-0.5 text-xs opacity-90">
-                {error instanceof Error ? error.message : "Unknown network error."}
+                {error instanceof Error
+                  ? error.message
+                  : "Unknown network error."}
               </p>
             </div>
           </div>
@@ -214,7 +225,8 @@ const BrowseDestinations = memo(function BrowseDestinations() {
             No destinations match your filters
           </p>
           <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">
-            Try clearing your search term or resetting the region and activity filters.
+            Try clearing your search term or resetting the region and activity
+            filters.
           </p>
           <button
             type="button"
@@ -226,20 +238,27 @@ const BrowseDestinations = memo(function BrowseDestinations() {
         </div>
       )}
 
-      {/* Destinations Grid */}
+      {/* Clean Visual Destinations Grid (Details revealed on click) */}
       {!isLoading && !isError && filteredDestinations.length > 0 && (
-        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {filteredDestinations.map((destination) => (
             <DestinationCard
               key={destination.id}
               destination={destination}
-              days={days}
               currency={currency}
-              onAddActivity={handleAddActivity}
+              onSelect={setSelectedDestination}
             />
           ))}
         </div>
       )}
+
+      <DestinationDetailModal
+        destination={selectedDestination}
+        days={days}
+        currency={currency}
+        onAddActivity={handleAddActivity}
+        onClose={() => setSelectedDestination(null)}
+      />
     </section>
   );
 });
