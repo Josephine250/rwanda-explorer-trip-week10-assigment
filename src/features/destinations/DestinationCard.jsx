@@ -1,7 +1,7 @@
 import { memo } from "react";
 import { ArrowRight, MapPin, Star } from "lucide-react";
 import { formatCurrency } from "../../utils/currency";
-
+// Define styles for different destination types
 const TYPE_STYLES = {
   Wildlife:
     "bg-emerald-950/75 text-emerald-100",

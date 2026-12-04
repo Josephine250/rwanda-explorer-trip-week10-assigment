@@ -12,7 +12,6 @@ export async function submitBooking(payload) {
   const delay = Math.floor(500 + Math.random() * 1000);
   await new Promise((resolve) => setTimeout(resolve, delay));
 
-  // Simulate transient 20% failure rate
   if (Math.random() < 0.2) {
     throw new Error("The booking service is currently busy. Please try again.");
   }

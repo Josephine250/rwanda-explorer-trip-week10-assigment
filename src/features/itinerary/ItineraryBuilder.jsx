@@ -56,7 +56,7 @@ const ItineraryBuilder = memo(function ItineraryBuilder() {
     },
     [dispatch]
   );
-
+// Component for building the trip itinerary
   return (
     <section
       aria-labelledby="itinerary-heading"

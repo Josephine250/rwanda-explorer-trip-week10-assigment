@@ -2,16 +2,7 @@ import { describe, expect, it } from "vitest";
 import { createAppStore } from "../../app/store";
 import { activityAdded } from "../itinerary/itinerarySlice";
 import { selectToasts } from "../notifications/notificationsSlice";
-import budgetReducer, {
-  budgetLimitUpdated,
-  budgetReset,
-  DEFAULT_BUDGET_RWF,
-  initialBudgetState,
-  selectBudgetSummary,
-  selectIsOverBudget,
-  selectRemainingBudgetRwf,
-  selectTotalSpentRwf,
-} from "./budgetSlice";
+import budgetReducer, {budgetLimitUpdated,budgetReset,DEFAULT_BUDGET_RWF,initialBudgetState,selectBudgetSummary,selectIsOverBudget,selectRemainingBudgetRwf,selectTotalSpentRwf,} from "./budgetSlice";
 
 const gorillaActivity = {
   id: "dest-musanze-gorillas",

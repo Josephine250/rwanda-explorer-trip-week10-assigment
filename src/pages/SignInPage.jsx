@@ -25,7 +25,7 @@ export default function SignInPage({ onSuccess, onCancel }) {
       className="mx-auto max-w-4xl overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-xl dark:border-stone-800 dark:bg-stone-900"
     >
       <div className="grid grid-cols-1 md:grid-cols-2">
-        {/* Visual Rwanda showcase column */}
+        
         <div className="relative min-h-[220px] bg-emerald-950 text-white md:min-h-[460px]">
           <img
             src="/images/kigali.jpg"

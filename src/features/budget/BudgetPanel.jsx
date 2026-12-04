@@ -1,14 +1,11 @@
 import { memo, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { AlertTriangle, RotateCcw, Wallet } from "lucide-react";
-import {
-  budgetLimitUpdated,
-  budgetReset,
-  selectBudgetSummary,
-} from "./budgetSlice";
+import {budgetLimitUpdated,budgetReset,selectBudgetSummary,} from "./budgetSlice";
+
 import { selectCurrency } from "../preferences/preferencesSlice";
 import { formatCurrency } from "../../utils/currency";
-
+// Component for displaying and managing the trip budget
 const BudgetPanel = memo(function BudgetPanel() {
   const dispatch = useDispatch();
   const {

@@ -1,18 +1,6 @@
 import { memo } from "react";
 import { useSelector } from "react-redux";
-import {
-  AlertTriangle,
-  CalendarDays,
-  ClipboardCheck,
-  Filter,
-  LogIn,
-  LogOut,
-  RotateCcw,
-  Search,
-  UserCheck,
-  Wallet,
-  X,
-} from "lucide-react";
+import {AlertTriangle,CalendarDays,ClipboardCheck,Filter,LogIn,LogOut,RotateCcw,Search,UserCheck,Wallet,X,} from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { selectTotalActivitiesCount } from "../features/itinerary/itinerarySlice";
 import { selectBudgetSummary } from "../features/budget/budgetSlice";
@@ -23,7 +11,7 @@ const SidebarAuthSection = memo(function SidebarAuthSection({ onOpenSignIn }) {
   const { user, isAuthenticated, logout } = useAuth();
 
   return (
-    <div className="rounded-xl border border-stone-200 bg-stone-50/80 p-2.5 dark:border-stone-800 dark:bg-stone-950/60">
+    <div className="rounded-xl border border-stone-200 bg-stone-50 p-2.5 dark:border-stone-800 dark:bg-stone-950/60">
       <h2 className="text-[11px] font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
         Account
       </h2>

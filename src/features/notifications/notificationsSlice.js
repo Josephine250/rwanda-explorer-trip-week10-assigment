@@ -4,7 +4,7 @@ import { sessionEnded } from "../../app/sessionActions";
 export const initialNotificationsState = {
   toasts: [],
 };
-
+// Notifications slice for managing toast notifications in the application.
 const notificationsSlice = createSlice({
   name: "notifications",
   initialState: initialNotificationsState,

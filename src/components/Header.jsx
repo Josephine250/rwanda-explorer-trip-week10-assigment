@@ -53,7 +53,7 @@ const Header = memo(function Header({ currentPage, onNavigate }) {
                 type="button"
                 onClick={() => onNavigate(item.id)}
                 aria-current={isActive ? "page" : undefined}
-                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                className={`rounded-lg px-3 py-1.5 text-sm font-semibold transition ${
                   isActive
                     ? "bg-emerald-600 text-white shadow-xs"
                     : "text-stone-700 hover:bg-stone-100 dark:text-stone-300 dark:hover:bg-stone-800"

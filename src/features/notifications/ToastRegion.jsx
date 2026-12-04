@@ -2,7 +2,7 @@ import { memo, useCallback, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { AlertTriangle, X } from "lucide-react";
 import { selectToasts, toastDismissed } from "./notificationsSlice";
-
+// ToastRegion component displays toast notifications in a fixed position on the screen, allowing users to dismiss them manually or automatically after a timeout.
 const ToastItem = memo(function ToastItem({ toast, onDismiss }) {
   useEffect(() => {
     const timer = window.setTimeout(() => {

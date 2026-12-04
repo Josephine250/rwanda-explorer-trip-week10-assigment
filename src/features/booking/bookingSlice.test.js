@@ -18,7 +18,7 @@ describe("bookingSlice reducer & async state machine", () => {
         guests: 2,
       })
     );
-
+ // Check that the traveller form is valid after updating details
     expect(selectIsTravellerFormValid({ booking: state })).toBe(true);
 
     state = bookingReducer(state, checkoutStepChanged("review"));

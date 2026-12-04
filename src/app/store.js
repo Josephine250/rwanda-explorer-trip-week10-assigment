@@ -6,7 +6,7 @@ import preferencesReducer from "../features/preferences/preferencesSlice";
 import notificationsReducer from "../features/notifications/notificationsSlice";
 import { listenerMiddleware } from "./listenerMiddleware";
 import { loadPersistedState, setupStorePersistence } from "./persistence";
-
+// This file is the central Redux store configuration for the application. It combines multiple feature reducers into a single store and sets up middleware and persistence.
 export function createAppStore(preloadedState) {
   return configureStore({
     reducer: {

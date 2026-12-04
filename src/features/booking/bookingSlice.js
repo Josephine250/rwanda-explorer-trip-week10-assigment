@@ -12,6 +12,7 @@ export const initialBookingState = {
     guests: 1,
     specialRequests: "",
   },
+  // Booking reference and timestamp are set only after successful submission
   reference: null,
   timestamp: null,
   error: null,

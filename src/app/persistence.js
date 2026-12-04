@@ -8,7 +8,7 @@ import { initialPreferencesState } from "../features/preferences/preferencesSlic
 export const STORAGE_KEY = "rwanda_explorer_state_v1";
 
 /**
- * Loads only persisted client slices (itinerary, budget, preferences).
+
  * Booking state, notifications, and auth intentionally do NOT survive refresh.
  */
 export function loadPersistedState() {

@@ -2,7 +2,7 @@ import { createAsyncThunk } from "@reduxjs/toolkit";
 import { submitBooking } from "../../api/bookingApi";
 
 /**
- * Async thunk for submitting the user's itinerary and traveller details
+
  * to the simulated booking API (500–1500 ms latency, 20% random failure).
  */
 export const bookingSubmitted = createAsyncThunk(

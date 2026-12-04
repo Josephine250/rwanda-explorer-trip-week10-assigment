@@ -58,7 +58,7 @@ const BrowseDestinations = memo(function BrowseDestinations({
         )}
       </div>
 
-      {/* Loading state */}
+     
       {isLoading && (
         <div
           role="status"

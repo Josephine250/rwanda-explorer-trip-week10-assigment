@@ -12,7 +12,7 @@ const AuthContext = createContext(null);
 
 /**
  * Provides fake session authentication (name + email) without persisting across
- * refreshes. Logging out dispatches `session/ended` so Redux itinerary and
+
  * booking slices reset cleanly via extraReducers.
  */
 export function AuthProvider({ children }) {

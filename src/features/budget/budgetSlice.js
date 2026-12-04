@@ -24,7 +24,7 @@ const budgetSlice = createSlice({
 
 export const { budgetLimitUpdated, budgetReset } = budgetSlice.actions;
 
-// Base selector
+
 export const selectTotalBudgetRwf = (state) => state.budget.totalBudgetRwf;
 
 // Memoised derived budget selectors

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Check, Clock, MapPin, Plus, Star, X } from "lucide-react";
 import { formatCurrency } from "../../utils/currency";
-
+// Modal component to display detailed information about a selected destination and allow adding it to the itinerary
 export default function DestinationDetailModal({
   destination,
   days,

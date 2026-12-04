@@ -14,7 +14,7 @@ import itineraryReducer, {
   selectActivitiesForDay,
   selectActivitiesGroupedByDay,
 } from "./itinerarySlice";
-
+// Sample destination data for testing
 const sampleGorilla = {
   id: "dest-musanze-gorillas",
   title: "Volcanoes Park Mountain Gorilla Trek",

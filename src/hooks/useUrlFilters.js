@@ -41,7 +41,7 @@ export function useUrlFilters() {
     } else {
       params.delete("type");
     }
-
+// Update the browser URL without reloading the page
     const query = params.toString();
     const nextUrl = query
       ? `${window.location.pathname}?${query}${window.location.hash}`

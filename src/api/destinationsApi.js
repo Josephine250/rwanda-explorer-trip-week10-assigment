@@ -1,5 +1,5 @@
 /**
- * Fetches curated Rwanda destinations and activities from the local static API.
+ 
  * Loaded exclusively through TanStack Query (never stored manually in Redux or Context).
  * @returns {Promise<Array<Object>>}
  */

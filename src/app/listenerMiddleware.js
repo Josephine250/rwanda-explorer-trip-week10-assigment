@@ -15,7 +15,7 @@ import {
 import { selectCurrency } from "../features/preferences/preferencesSlice";
 import { toastAdded } from "../features/notifications/notificationsSlice";
 import { formatCurrency } from "../utils/currency";
-
+// This file sets up a listener middleware for the Redux store to handle side effects related to itinerary and budget changes. It listens for specific actions and dispatches notifications when the budget is exceeded.
 export const listenerMiddleware = createListenerMiddleware();
 
 listenerMiddleware.startListening({
