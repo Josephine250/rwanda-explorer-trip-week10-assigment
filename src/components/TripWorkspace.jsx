@@ -51,26 +51,8 @@ export default function TripWorkspace({ currentPage, onNavigate }) {
   }, [clearUrlFilters]);
 
   return (
-    <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-      <div className="lg:col-span-3">
-        <div className="lg:sticky lg:top-20">
-          <Sidebar
-            searchTerm={searchTerm}
-            onSearchChange={setSearchTerm}
-            region={region}
-            type={type}
-            regions={regions}
-            types={types}
-            onRegionChange={setRegion}
-            onTypeChange={setType}
-            onResetFilters={handleResetFilters}
-            currentPage={currentPage}
-            onNavigate={onNavigate}
-          />
-        </div>
-      </div>
-
-      <div className="lg:col-span-9">
+    <div className="flex flex-col gap-5 lg:flex-row lg:items-start">
+      <div className="min-w-0 flex-1">
         {currentPage === "explore" && (
           <BrowseDestinations
             destinations={filteredDestinations}
@@ -97,6 +79,22 @@ export default function TripWorkspace({ currentPage, onNavigate }) {
         {currentPage === "checkout" && (
           <CheckoutFlow onOpenSignIn={() => onNavigate("signin")} />
         )}
+      </div>
+
+      <div className="w-full shrink-0 lg:sticky lg:top-20 lg:w-64">
+        <Sidebar
+          searchTerm={searchTerm}
+          onSearchChange={setSearchTerm}
+          region={region}
+          type={type}
+          regions={regions}
+          types={types}
+          onRegionChange={setRegion}
+          onTypeChange={setType}
+          onResetFilters={handleResetFilters}
+          currentPage={currentPage}
+          onNavigate={onNavigate}
+        />
       </div>
     </div>
   );
