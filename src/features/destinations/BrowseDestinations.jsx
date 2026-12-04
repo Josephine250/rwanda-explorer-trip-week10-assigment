@@ -1,8 +1,6 @@
-import { memo, useCallback, useMemo, useState } from "react";
+import { memo, useCallback, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { AlertCircle, Compass, RefreshCw, Search, X } from "lucide-react";
-import { useDestinationsQuery } from "./useDestinationsQuery";
-import { useUrlFilters } from "../../hooks/useUrlFilters";
+import { AlertCircle, Compass, RefreshCw } from "lucide-react";
 import {
   activityAdded,
   selectItineraryDays,
@@ -11,50 +9,20 @@ import { selectCurrency } from "../preferences/preferencesSlice";
 import DestinationCard from "./DestinationCard";
 import DestinationDetailModal from "./DestinationDetailModal";
 
-const BrowseDestinations = memo(function BrowseDestinations() {
-  // Local state: typing in the search box re-renders ONLY this section
-  const [searchTerm, setSearchTerm] = useState("");
+const BrowseDestinations = memo(function BrowseDestinations({
+  destinations,
+  totalCount,
+  isLoading,
+  isError,
+  error,
+  onRetry,
+  onResetFilters,
+}) {
   const [selectedDestination, setSelectedDestination] = useState(null);
-
-  // URL state: region and type filters live in ?region=...&type=...
-  const { region, type, setRegion, setType, clearUrlFilters } = useUrlFilters();
-
-  const {
-    data: destinations = [],
-    isLoading,
-    isError,
-    error,
-    refetch,
-  } = useDestinationsQuery();
 
   const dispatch = useDispatch();
   const days = useSelector(selectItineraryDays);
   const currency = useSelector(selectCurrency);
-
-  const regions = useMemo(() => {
-    const unique = new Set(destinations.map((item) => item.region));
-    return ["all", ...Array.from(unique).sort()];
-  }, [destinations]);
-
-  const types = useMemo(() => {
-    const unique = new Set(destinations.map((item) => item.type));
-    return ["all", ...Array.from(unique).sort()];
-  }, [destinations]);
-
-  const filteredDestinations = useMemo(() => {
-    const query = searchTerm.trim().toLowerCase();
-    return destinations.filter((item) => {
-      if (region !== "all" && item.region !== region) return false;
-      if (type !== "all" && item.type !== type) return false;
-      if (!query) return true;
-      return (
-        item.title.toLowerCase().includes(query) ||
-        item.location.toLowerCase().includes(query) ||
-        item.region.toLowerCase().includes(query) ||
-        item.summary.toLowerCase().includes(query)
-      );
-    });
-  }, [destinations, region, type, searchTerm]);
 
   const handleAddActivity = useCallback(
     (destination, dayId, note = "") => {
@@ -62,11 +30,6 @@ const BrowseDestinations = memo(function BrowseDestinations() {
     },
     [dispatch]
   );
-
-  const handleResetAllFilters = () => {
-    setSearchTerm("");
-    clearUrlFilters();
-  };
 
   return (
     <section
@@ -90,87 +53,9 @@ const BrowseDestinations = memo(function BrowseDestinations() {
 
         {!isLoading && !isError && (
           <span className="self-start rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 sm:self-auto dark:bg-emerald-950/60 dark:text-emerald-300">
-            Showing {filteredDestinations.length} of {destinations.length}
+            Showing {destinations.length} of {totalCount}
           </span>
         )}
-      </div>
-
-      {/* Filter toolbar */}
-      <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="sm:col-span-2">
-          <label
-            htmlFor="destination-search"
-            className="mb-1 block text-xs font-medium text-stone-700 dark:text-stone-300"
-          >
-            Search destinations
-          </label>
-          <div className="relative">
-            <Search
-              className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-stone-400"
-              aria-hidden="true"
-            />
-            <input
-              id="destination-search"
-              type="search"
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Search Kigali, Musanze, Lake Kivu..."
-              className="w-full rounded-lg border border-stone-300 bg-white py-2 pr-9 pl-9 text-sm text-stone-900 placeholder:text-stone-400 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100"
-            />
-            {searchTerm && (
-              <button
-                type="button"
-                onClick={() => setSearchTerm("")}
-                aria-label="Clear search query"
-                className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-0.5 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200"
-              >
-                <X className="h-4 w-4" aria-hidden="true" />
-              </button>
-            )}
-          </div>
-        </div>
-
-        <div>
-          <label
-            htmlFor="region-filter"
-            className="mb-1 block text-xs font-medium text-stone-700 dark:text-stone-300"
-          >
-            Region (URL filter)
-          </label>
-          <select
-            id="region-filter"
-            value={region}
-            onChange={(e) => setRegion(e.target.value)}
-            className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100"
-          >
-            {regions.map((item) => (
-              <option key={item} value={item}>
-                {item === "all" ? "All regions" : item}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div>
-          <label
-            htmlFor="type-filter"
-            className="mb-1 block text-xs font-medium text-stone-700 dark:text-stone-300"
-          >
-            Activity type (URL filter)
-          </label>
-          <select
-            id="type-filter"
-            value={type}
-            onChange={(e) => setType(e.target.value)}
-            className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100"
-          >
-            {types.map((item) => (
-              <option key={item} value={item}>
-                {item === "all" ? "All types" : item}
-              </option>
-            ))}
-          </select>
-        </div>
       </div>
 
       {/* Loading state */}
@@ -178,7 +63,7 @@ const BrowseDestinations = memo(function BrowseDestinations() {
         <div
           role="status"
           aria-live="polite"
-          className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+          className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3"
         >
           <span className="sr-only">Loading Rwanda destinations...</span>
           {[1, 2, 3, 4, 5, 6].map((skeleton) => (
@@ -209,7 +94,7 @@ const BrowseDestinations = memo(function BrowseDestinations() {
           </div>
           <button
             type="button"
-            onClick={() => refetch()}
+            onClick={onRetry}
             className="inline-flex items-center gap-1.5 rounded-lg bg-red-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-red-700"
           >
             <RefreshCw className="h-4 w-4" aria-hidden="true" />
@@ -219,18 +104,18 @@ const BrowseDestinations = memo(function BrowseDestinations() {
       )}
 
       {/* Empty state */}
-      {!isLoading && !isError && filteredDestinations.length === 0 && (
+      {!isLoading && !isError && destinations.length === 0 && (
         <div className="mt-6 rounded-xl border border-dashed border-stone-300 bg-stone-50 p-8 text-center dark:border-stone-700 dark:bg-stone-800/40">
           <p className="text-base font-semibold text-stone-800 dark:text-stone-200">
             No destinations match your filters
           </p>
           <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">
             Try clearing your search term or resetting the region and activity
-            filters.
+            filters in the sidebar.
           </p>
           <button
             type="button"
-            onClick={handleResetAllFilters}
+            onClick={onResetFilters}
             className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700"
           >
             Reset filters
@@ -239,9 +124,9 @@ const BrowseDestinations = memo(function BrowseDestinations() {
       )}
 
       {/* Clean Visual Destinations Grid (Details revealed on click) */}
-      {!isLoading && !isError && filteredDestinations.length > 0 && (
-        <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredDestinations.map((destination) => (
+      {!isLoading && !isError && destinations.length > 0 && (
+        <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          {destinations.map((destination) => (
             <DestinationCard
               key={destination.id}
               destination={destination}
