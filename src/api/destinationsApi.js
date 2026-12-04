@@ -8,6 +8,7 @@ export async function fetchDestinations() {
   if (!response.ok) {
     throw new Error(`Failed to load destinations (HTTP ${response.status}).`);
   }
+  // Parse the JSON response and validate that it is an array of destination objects
   const data = await response.json();
   if (!Array.isArray(data)) {
     throw new Error("Invalid destinations payload received from server.");

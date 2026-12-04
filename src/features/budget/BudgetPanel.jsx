@@ -5,7 +5,7 @@ import {budgetLimitUpdated,budgetReset,selectBudgetSummary,} from "./budgetSlice
 
 import { selectCurrency } from "../preferences/preferencesSlice";
 import { formatCurrency } from "../../utils/currency";
-// Component for displaying and managing the trip budget
+
 const BudgetPanel = memo(function BudgetPanel() {
   const dispatch = useDispatch();
   const {
@@ -82,7 +82,7 @@ const BudgetPanel = memo(function BudgetPanel() {
         </div>
       </form>
 
-      {/* Progress bar */}
+      {/* Budget utilization progress bar */}
       <div className="mt-4">
         <div className="mb-1.5 flex items-center justify-between text-xs">
           <span className="font-medium text-stone-600 dark:text-stone-400">

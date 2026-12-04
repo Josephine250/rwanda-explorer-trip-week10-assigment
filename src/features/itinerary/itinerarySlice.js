@@ -7,7 +7,7 @@ export const DEFAULT_DAYS = [
   { id: "day-2", label: "Day 2", dayNumber: 2 },
   { id: "day-3", label: "Day 3", dayNumber: 3 },
 ];
-// Maximum length of the history stack
+
 const MAX_HISTORY_LENGTH = 25;
 
 export const initialItineraryState = {

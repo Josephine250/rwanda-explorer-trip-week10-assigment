@@ -49,7 +49,7 @@ export default function TripWorkspace({ currentPage, onNavigate }) {
     setSearchTerm("");
     clearUrlFilters();
   }, [clearUrlFilters]);
- // Render the main workspace layout with conditional rendering based on the current page
+ 
   return (
     <div className="flex flex-col gap-5 lg:flex-row lg:items-start">
       <div className="min-w-0 flex-1">

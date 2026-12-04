@@ -15,7 +15,7 @@ export async function submitBooking(payload) {
   if (Math.random() < 0.2) {
     throw new Error("The booking service is currently busy. Please try again.");
   }
-
+ // Generate a random booking reference and timestamp for the confirmation
   const randomRef = Math.random().toString(36).substring(2, 8).toUpperCase();
   return {
     reference: `RWX-${randomRef}`,

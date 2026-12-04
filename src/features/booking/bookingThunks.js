@@ -3,7 +3,7 @@ import { submitBooking } from "../../api/bookingApi";
 
 /**
 
- * to the simulated booking API (500–1500 ms latency, 20% random failure).
+  * Async thunk for submitting a booking.
  */
 export const bookingSubmitted = createAsyncThunk(
   "booking/submitted",

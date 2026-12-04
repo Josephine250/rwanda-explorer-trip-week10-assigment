@@ -4,7 +4,7 @@ export const initialPreferencesState = {
   theme: "light", // "light" | "dark"
   currency: "RWF", // "RWF" | "USD"
 };
-// Preferences slice for managing user preferences such as theme and currency.
+// Preferences slice for managing user preferences such as theme 
 const preferencesSlice = createSlice({
   name: "preferences",
   initialState: initialPreferencesState,

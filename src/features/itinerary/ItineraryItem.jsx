@@ -1,7 +1,7 @@
 import { memo, useEffect, useState } from "react";
 import { ArrowDown, ArrowUp, Check, StickyNote, Trash2 } from "lucide-react";
 import { formatCurrency } from "../../utils/currency";
-// Component for displaying a single itinerary item, including its details, move options, and note editing
+// Component for displaying a single itinerary item, including its details, move options
 const ItineraryItem = memo(function ItineraryItem({
   activity,
   dayLabel,

@@ -10,7 +10,7 @@ function readPageFromUrl() {
 }
 
 /**
- *
+ 
  * Explore, Itinerary & Budget, Checkout, and dedicated Sign In views.
  */
 export function useAppRoute() {

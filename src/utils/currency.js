@@ -1,7 +1,7 @@
 export const RWF_PER_USD = 1350;
 
 /**
- * Formats an amount stored in Rwandan Francs (RWF) into RWF or USD using
+ * Formats an amount stored in Rwandan Francs (RWF) into RWF or USD 
  * 
  * @param {number} amountRwf
  * @param {"RWF" | "USD"} currency

@@ -56,7 +56,7 @@ const SidebarAuthSection = memo(function SidebarAuthSection({ onOpenSignIn }) {
     </div>
   );
 });
-
+// Component for displaying trip actions in the sidebar (itinerary, budget, checkout)
 const SidebarTripActions = memo(function SidebarTripActions({
   currentPage,
   onNavigate,

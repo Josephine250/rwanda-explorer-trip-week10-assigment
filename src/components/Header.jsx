@@ -20,7 +20,7 @@ const Header = memo(function Header({ currentPage, onNavigate }) {
     { id: "itinerary", label: `Itinerary & Budget (${totalActivities})` },
     { id: "checkout", label: "Checkout" },
   ];
-
+// Component for the application header, including branding, navigation, and user preferences
   return (
     <header className="sticky top-0 z-40 border-b border-stone-200 bg-white/95 backdrop-blur dark:border-stone-800 dark:bg-stone-900/95">
       <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between">

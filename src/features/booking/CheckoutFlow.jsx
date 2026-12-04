@@ -29,7 +29,7 @@ import {
   travellerDetailsUpdated,
 } from "./bookingSlice";
 import { bookingSubmitted } from "./bookingThunks";
-// Define the steps in the checkout flow
+
 const STEPS = [
   { id: "traveller", label: "1. Traveller" },
   { id: "review", label: "2. Review" },

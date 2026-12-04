@@ -50,7 +50,7 @@ const BrowseDestinations = memo(function BrowseDestinations({
             trip.
           </p>
         </div>
-
+        // Display the total number of destinations when not loading or in an error state
         {!isLoading && !isError && (
           <span className="self-start rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 sm:self-auto dark:bg-emerald-950/60 dark:text-emerald-300">
             Showing {destinations.length} of {totalCount}

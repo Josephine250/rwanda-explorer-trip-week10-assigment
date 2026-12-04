@@ -28,7 +28,7 @@ describe("budgetSlice reducer, selectors & over-budget listener", () => {
   it("updates budget limit safely and ignores invalid negative values", () => {
     let state = budgetReducer(initialBudgetState, budgetLimitUpdated(500000));
     expect(state.totalBudgetRwf).toBe(500000);
-
+// Negative budget limit is ignored, state remains unchanged
     state = budgetReducer(state, budgetLimitUpdated(-200));
     expect(state.totalBudgetRwf).toBe(500000);
 

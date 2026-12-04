@@ -99,7 +99,7 @@ describe("itinerarySlice reducer & selectors", () => {
     const sortedDay1 = selectActivitiesForDay({ itinerary: state }, "day-1");
     expect(sortedDay1.map((a) => a.id)).toEqual([secondId, firstId]);
 
-    // Moving down restores original order
+    
     state = itineraryReducer(
       state,
       dayReordered({ activityId: secondId, direction: "down" })
@@ -156,7 +156,7 @@ describe("itinerarySlice reducer & selectors", () => {
     state = itineraryReducer(state, itineraryRedone());
     expect(state.activities).toHaveLength(1);
   });
-
+// Test to ensure that the itinerary is cleared when a booking is submitted or the session ends, and that the selectActivitiesGroupedByDay selector is memoized when unrelated slices change.
   it("clears the itinerary on bookingSubmitted.fulfilled and sessionEnded via extraReducers", () => {
     let state = itineraryReducer(
       initialItineraryState,

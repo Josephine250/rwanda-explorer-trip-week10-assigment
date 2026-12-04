@@ -10,7 +10,7 @@ import { useAppRoute } from "./hooks/useAppRoute";
 export default function App() {
   const theme = useSelector(selectTheme);
   const { page, navigate } = useAppRoute();
-// Apply the selected theme to the document's root element
+// Apply the selected theme to the document's 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
   }, [theme]);

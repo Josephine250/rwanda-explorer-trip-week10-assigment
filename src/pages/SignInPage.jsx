@@ -32,7 +32,7 @@ export default function SignInPage({ onSuccess, onCancel }) {
             alt="Kigali skyline at golden hour"
             className="absolute inset-0 h-full w-full object-cover opacity-75"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/40 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-stone-950/80 via-stone-950/40 to-transparent" />
           <div className="relative flex h-full flex-col justify-between p-6 sm:p-8">
             <div className="inline-flex w-fit items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur">
               <Mountain className="h-4 w-4 text-emerald-300" aria-hidden="true" />

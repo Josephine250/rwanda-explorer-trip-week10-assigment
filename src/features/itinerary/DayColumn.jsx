@@ -1,7 +1,7 @@
 import { memo } from "react";
 import { formatCurrency } from "../../utils/currency";
 import ItineraryItem from "./ItineraryItem";
-// Component for displaying a single day's itinerary, including its activities and subtotal cost
+// Component for displaying a single day's itinerary, and subtotal cost
 const DayColumn = memo(function DayColumn({
   day,
   activities,

@@ -52,7 +52,7 @@ export function AuthProvider({ children }) {
 
 /**
  * Reads authentication state and actions from AuthContext.
- * Throws if used outside AuthProvider.
+ 
  */
 export function useAuth() {
   const context = useContext(AuthContext);

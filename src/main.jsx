@@ -14,7 +14,7 @@ const queryClient = new QueryClient({
     },
   },
 });
-// The entry point of the React application. It sets up the Redux store, React Query client, and authentication context, and renders the main App component into the root DOM element.
+// The entry point of the React application. It sets up the Redux store, and authentication context, and renders the main App component into the root DOM element.
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <Provider store={store}>
