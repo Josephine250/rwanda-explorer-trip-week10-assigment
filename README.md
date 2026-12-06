@@ -4,8 +4,8 @@ A multi-day trip-planning web application built with **React 19**, **Vite**, **T
 
 - **Author:** `Josephine Niyompano`
 - **Course:** Advanced Frontend Web Development — Week 10 Global State Management Project
-- **Live Demo:** `[Add Live Deployment URL]`
-- **Video Walkthrough:** `[Add Unlisted YouTube or Google Drive Link]`
+- **Live Demo:** `https://rwanda-explorer-trip-week10-assigme.vercel.app/`
+- **Video Walkthrough:** `https://drive.google.com/drive/u/0/home`
 
 ---
 
